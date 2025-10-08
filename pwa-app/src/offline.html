@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MASIH JAYA GROUP WORKDONE - Offline</title>
+  <link rel="stylesheet" href="styles.css"> <!-- Guna CSS asal jika cached -->
+  <meta name="theme-color" content="#1976d2">
+</head>
+<body>
+  <div class="tabs">
+    <button class="tab-btn active" disabled>Borang A2</button>
+    <button class="tab-btn" disabled>A2 Summary</button>
+    <button class="tab-btn" disabled>Borang A15</button>
+  </div>
+  <div class="tab-content active">
+    <h2>MASIH JAYA GROUP</h2>
+    <h3>WORKDONE</h3>
+    <div class="info-grid">
+      <div class="info-item"><label>Ref. No:</label><input type="text" id="ref" disabled></div>
+      <div class="info-item"><label>Estate:</label><input type="text" id="estate" disabled></div>
+      <div class="info-item"><label>Division:</label><input type="text" id="division" disabled></div>
+      <div class="info-item"><label>Supervisor:</label><input type="text" id="supervisor" disabled></div>
+      <div class="info-item"><label>Bulan/Tahun:</label><input type="month" id="month" disabled></div>
+      <div class="info-item"><label>Tarikh:</label><input type="date" id="date" disabled></div>
+      <div class="info-item"><label>Pilih Data Lama:</label><select id="dateSelect" disabled><option>Tiada data - Offline</option></select></div>
+    </div>
+    <p style="text-align: center; color: #666;">Anda sedang dalam mod offline. Sila sambung ke internet untuk menggunakan fungsi penuh seperti penjanaan PDF atau muat naik data.</p>
+    <div class="button-group">
+      <button onclick="location.reload()" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px;">Muat Semula</button>
+    </div>
+  </div>
+  <!-- Elakkan script dinamik seperti app.js atau html2pdf.js kerana ia tidak akan berfungsi offline -->
+</body>
+</html>

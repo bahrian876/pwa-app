@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Borang A2 Gabungan</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#1976d2">
+</head>
+<body>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab(0)">Borang A2</button>
+    <button class="tab-btn" onclick="showTab(1)">A2 Summary</button>
+    <button class="tab-btn" onclick="showTab(2)">Borang A15</button>
+  </div>
+  <div class="tab-content active" id="tab1">
+    <h2>MASIH JAYA GROUP</h2>
+    <h3>WORKDONE</h3>
+    <div class="info-grid">
+      <div class="info-item"><label>Ref. No:</label><input type="text" id="ref"></div>
+      <div class="info-item"><label>Estate:</label><input type="text" id="estate"></div>
+      <div class="info-item"><label>Division:</label><input type="text" id="division"></div>
+      <div class="info-item"><label>Supervisor:</label><input type="text" id="supervisor"></div>
+      <div class="info-item"><label>Bulan/Tahun:</label><input type="month" id="month" readonly></div>
+      <div class="info-item" style="position:relative;">
+        <label>Tarikh:</label>
+        <input type="date" id="date">
+        <button id="undoDateBtn" title="Undo Tarikh" style="position:absolute; right:5px; top:32px; padding:2px 8px; font-size:0.9em; border-radius:4px; border:1px solid #ccc; background:#eee; cursor:pointer; display:none;">↶</button>
+      </div>
+      <div class="info-item"><label>Pilih Data Lama:</label><select id="dateSelect" onchange="loadByDate()"></select></div>
+    </div>
+    <div id="workTabs"></div>
+    <div class="button-group">
+      <button onclick="addWorkTab()">Tambah Tab Kerja</button>
+      <button onclick="removeWorkEntry()">Padam Baris Terakhir</button>
+      <button onclick="clearAll()">Padam Semua</button>
+      <button onclick="showSaveConfirmation()">Simpan</button>
+      <button onclick="addEmptyTabIfNeeded(); if (validateForm(true)) { autosave(); showTab(1); loadPDFTab(); }">Cetak PDF</button>
+    </div>
+    <div class="floating-buttons">
+      <button class="floating-btn" onclick="scrollToTop()" title="Ke Atas">↑</button>
+      <button class="floating-btn" onclick="scrollToBottom()" title="Ke Bawah">↓</button>
+    </div>
+    <div class="popup-overlay" id="popupOverlay"></div>
+    <div class="confirmation-popup" id="confirmationPopup">
+      <p id="confirmationMessage"></p>
+      <button class="confirm-btn" onclick="confirmAction()">Ya</button>
+      <button class="cancel-btn" onclick="cancelAction()">Tidak</button>
+    </div>
+    <div class="placement-popup" id="placementPopup">
+      <p>Sila pilih tempat untuk menambah tab baru:</p>
+      <button class="end-btn" onclick="selectPlacement('end')">Tambah ke Akhir</button>
+      <button class="after-parent-btn" onclick="selectPlacement('afterParent')">Tambah Selepas Tab Induk</button>
+      <button class="cancel-btn" onclick="cancelAction()">Batal</button>
+    </div>
+  </div>
+  <div class="tab-content" id="tab2">
+    <h2>Ringkasan A2</h2>
+    <div class="pdf-container">
+      <div id="pdfContent"></div>
+    </div>
+    <button class="btn-print" onclick="generatePDF()">Cetak PDF</button>
+  </div>
+  <div class="tab-content" id="tab3">
+    <h2>Borang A15</h2>
+    <div class="info-grid">
+      <div class="info-item"><label>Pilih Bulan/Tahun:</label><input type="month" id="a15_month" onchange="loadA15Data()"></div>
+    </div>
+    <div class="a15-toolbar">
+      <button class="a15-btn" id="btnDownloadA15">Muat Turun PDF</button>
+    </div>
+    <div class="a15-page-wrapper" id="pageContentA15">
+      <div class="a15-header">
+        <div class="row">
+          <div class="center">SUMMARY WORKDONE</div>
+          <div class="right specific">Borang A15 (26/01/24)</div>
+        </div>
+        <div class="row">
+          <div class="right"><b>Ref No. :</b> <span id="a15_ref">_______________________</span></div>
+        </div>
+        <div class="row">
+          <div class="left"><b>LADANG :</b> <span id="a15_estate">_______________________</span></div>
+          <div class="right"><b>MANDOR/FC :</b> <span id="a15_supervisor">_______________________</span></div>
+        </div>
+      </div>
+      <table class="a15-table">
+        <colgroup>
+          <col style="width: 65px;">
+          <col style="width: 130px;">
+          <col style="width: 70px;">
+          <col style="width: 70px;">
+          <col style="width: 90px;">
+          <col style="width: 90px;">
+          <col style="width: 120px;">
+          <col style="width: 68px;">
+        </colgroup>
+        <thead>
+          <tr>
+            <th rowspan="2">Tarikh</th>
+            <th rowspan="2">Borang/Ref. No</th>
+            <th colspan="2">Jam Kerja</th>
+            <th colspan="2">Jumlah RM</th>
+            <th rowspan="2">Remark</th>
+            <th rowspan="2">Sign</th>
+          </tr>
+        </thead>
+        <tbody id="a15TableBody">
+          <!-- Baris akan dimuat secara dinamik -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <script src="app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</body>
+</html>

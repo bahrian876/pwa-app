@@ -1,0 +1,628 @@
+/* styles.css */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #f9f9f9;
+  font-family: Arial, sans-serif;
+}
+body {
+  margin: 0;
+  padding: 0;
+}
+#app {
+  padding: 16px;
+}
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+.tab-btn {
+  padding: 8px 16px;
+  margin-right: 8px;
+  border: 1px solid #1976d2;
+  background: #e3eafc;
+  cursor: pointer;
+  border-radius: 4px 4px 0 0;
+}
+.tab-btn:last-child {
+  margin-right: 0;
+}
+.tab-btn.active {
+  background: #fff;
+  border-bottom: 2px solid #f9f9f9;
+}
+.tab-content {
+  display: none;
+  padding: 16px;
+}
+.tab-content.active {
+  display: block;
+}
+h2, h3 {
+  text-align: center;
+  margin: 0;
+  font-size: 1.2rem;
+}
+/* ...salin semua isi <style> dari HTML asal di sini... */
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: white !important;
+      height: 100% !important;
+    }
+    body { 
+      font-family: Arial, sans-serif; 
+      padding: 5vw; 
+      background: #f9f9f9; 
+      margin: 0; 
+    }
+    .tabs { 
+      display: flex; 
+      margin-bottom: 10px; 
+      margin-left: 15px;
+      margin-right: 15px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 14px 0;
+      cursor: pointer;
+      background: #e0e0e0;
+      border: none;
+      border-radius: 8px 8px 0 0;
+      margin-right: 2px;
+      font-weight: bold;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .tab-btn:last-child { margin-right: 0; }
+    .tab-btn.active { background: #fff; border-bottom: 2px solid #f9f9f9; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    h2, h3 { text-align: center; margin: 0; font-size: 1.2rem; }
+    .info-grid { 
+      display: flex; 
+      flex-direction: column; 
+      gap: 12px; 
+      margin: 20px 15px; 
+      max-width: 600px; 
+      margin-left: auto; 
+      margin-right: auto; 
+    }
+    .info-item label { 
+      font-weight: bold; 
+      display: block; 
+      margin-bottom: 5px; 
+      font-size: 0.95rem; 
+    }
+    .info-item input, .info-item select {
+      width: 100%; 
+      padding: 12px; 
+      box-sizing: border-box;
+      font-size: 1rem; 
+      border-radius: 6px; 
+      border: 1px solid #ccc;
+      min-height: 44px;
+    }
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 12px 15px;
+      justify-content: center;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .button-group button {
+      flex: 1 1 45%;
+      padding: 14px 0;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: none;
+      background: #1976d2;
+      color: #fff;
+      margin-top: 5px;
+      margin-bottom: 5px;
+      font-weight: bold;
+      transition: background 0.2s;
+      min-height: 48px;
+    }
+    .button-group button:hover { background: #1565c0; }
+    .work-entry {
+      background: white;
+      padding: 12px;
+      margin: 15px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+    }
+    .entry-no { font-weight: bold; margin-bottom: 10px; }
+    .entry-column label { font-weight: bold; margin-bottom: 4px; font-size: 0.95rem; }
+    .entry-column input, .entry-column textarea {
+      width: 100%;
+      padding: 10px;
+      box-sizing: border-box;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+      min-height: 44px;
+    }
+    .entry-column textarea { min-height: 60px; resize: vertical; }
+    .entry-column input[readonly], .entry-column textarea[readonly] {
+      background: #f0f0f0;
+      cursor: not-allowed;
+    }
+    .tab-buttons {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      gap: 5px;
+    }
+    .tab-buttons button {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .tab-buttons .add-tab-new {
+      background: #2196f3;
+      color: white;
+    }
+    .tab-buttons .add-tab-new:hover {
+      background: #1976d2;
+    }
+    .tab-buttons .remove-tab {
+      background: #d32f2f;
+      color: white;
+    }
+    .tab-buttons .remove-tab:hover {
+      background: #b71c1c;
+    }
+    .confirmation-popup, .placement-popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      z-index: 1001;
+      text-align: center;
+    }
+    .confirmation-popup p, .placement-popup p {
+      margin: 0 0 15px 0;
+    }
+    .confirmation-popup button, .placement-popup button {
+      padding: 8px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .confirmation-popup .confirm-btn, .placement-popup .end-btn, .placement-popup .after-parent-btn {
+      background: #4caf50;
+      color: white;
+    }
+    .confirmation-popup .confirm-btn:hover, .placement-popup .end-btn:hover, .placement-popup .after-parent-btn:hover {
+      background: #45a049;
+    }
+    .confirmation-popup .cancel-btn, .placement-popup .cancel-btn {
+      background: #d32f2f;
+      color: white;
+    }
+    .confirmation-popup .cancel-btn:hover, .placement-popup .cancel-btn:hover {
+      background: #b71c1c;
+    }
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+    }
+    .floating-buttons {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 1000;
+    }
+    .floating-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      background: #1976d2;
+      color: #fff;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .floating-btn:hover {
+      background: #1565c0;
+      transform: scale(1.1);
+    }
+    .floating-btn:active {
+      background: #0d47a1;
+    }
+    .pdf-container {
+      overflow-x: auto;
+      margin: 0 auto;
+      max-width: 100%;
+    }
+    .pdf-section {
+      background: white !important;
+      padding: 15px !important;
+      margin: 0 auto !important;
+      width: 794px !important;
+      min-height: 1123px !important;
+      box-shadow: none !important;
+      border: none !important;
+      position: relative;
+      page-break-after: avoid;
+    }
+    .pdf-section:not(:first-child) {
+      page-break-before: always;
+    }
+    .pdf-section table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9pt;
+      table-layout: fixed;
+      text-align: center;
+    }
+    .pdf-section th, .pdf-section td {
+      border: 1px solid #333;
+      padding: 6px;
+      text-align: right;
+      vertical-align: top;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: clip;
+    }
+    .pdf-section th:nth-child(4), .pdf-section td:nth-child(4) {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: clip;
+      text-align: left;
+    }
+    .pdf-section th:nth-child(8), .pdf-section td:nth-child(8) {
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+    .pdf-section th:nth-child(1), .pdf-section td:nth-child(1) {width: 17px;text-align: center;}
+    .pdf-section th:nth-child(2), .pdf-section td:nth-child(2) { width: 24px; }
+    .pdf-section th:nth-child(3), .pdf-section td:nth-child(3) {width: 130px;text-align: left;}
+    .pdf-section th:nth-child(4), .pdf-section td:nth-child(4) { width: 126px; }
+    .pdf-section th:nth-child(5), .pdf-section td:nth-child(5) {width: 35px;text-align: center;}
+    .pdf-section th:nth-child(6), .pdf-section td:nth-child(6) {width: 36px;text-align: center;}
+    .pdf-section th:nth-child(7), .pdf-section td:nth-child(7) {width: 35px;text-align: center;}
+    .pdf-section th:nth-child(8), .pdf-section td:nth-child(8) {width: 35px;text-align: center;}
+    .pdf-section th:nth-child(9), .pdf-section td:nth-child(9) {width: 40px;text-align: center;}
+    .pdf-section th:nth-child(10), .pdf-section td:nth-child(10) {width: 30px;text-align: center;}
+    .pdf-section th:nth-child(11), .pdf-section td:nth-child(11) { width: 40px; }
+    .pdf-section th:nth-child(12), .pdf-section td:nth-child(12) {width: 50px;text-align: center;}
+    .pdf-section th:nth-child(13), .pdf-section td:nth-child(13) {width: 58px;text-align: center;}
+    .pdf-section .totals-row td {
+      font-weight: bold;
+      background-color: #f0f0f0;
+    }
+    .pdf-section .signature {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 25px;
+      align-items: flex-end;
+      width: 824px;
+    }
+    .pdf-section .signature-box {
+      width: 30%;
+      text-align: center;
+    }
+    .pdf-section .signature-box.prepared, .pdf-section .signature-box.checked, .pdf-section .signature-box.approved {
+      text-align: center;
+    }
+    .btn-print {
+      margin: 20px auto 0 auto;
+      padding: 14px 0;
+      font-size: 1.1rem;
+      width: 100%;
+      border-radius: 6px;
+      border: none;
+      background: #1976d2;
+      color: #fff;
+      font-weight: bold;
+      display: block;
+      max-width: 350px;
+      min-height: 48px;
+    }
+    .btn-print:active { background: #1565c0; }
+    .pdf-section .workdone-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0;
+      position: relative;
+      width: 824px;
+    }
+    .pdf-section .workdone-row h3 {
+      flex: 1;
+      text-align: center;
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    .pdf-section .workdone-row div {
+      font-size: 0.95rem;
+      text-align: right;
+      max-width: 200px;
+      overflow-wrap: break-word;
+      position: absolute;
+      right: 0px;
+    }
+    .pdf-section .info-section {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      position: relative;
+      width: 824px;
+    }
+    .pdf-section .info-section div {
+      flex: 1;
+      text-align: center;
+      max-width: 260px;
+      overflow-wrap: break-word;
+    }
+    .pdf-section .info-section div:first-child {
+      text-align: left;
+      margin-left: 15px;
+    }
+    .pdf-section .info-section div:last-child {
+      text-align: right;
+      margin-right: 0px;
+      font-size: 0.95rem;
+    }
+    .pdf-section #pdf_date {
+      position: absolute;
+      right: 0px;
+      font-size: 0.75rem;
+      font-weight: normal;
+      bottom: 0;
+    }
+    @media (min-width: 700px) {
+      body { padding: 30px; }
+      .pdf-section { width: 794px; }
+      .pdf-section .signature {
+        flex-direction: row;
+        gap: 15px;
+        justify-content: space-between;
+      }
+      .pdf-section .signature-box {
+        width: 30%;
+        max-width: 200px;
+      }
+      .button-group button { flex: 1 1 20%; }
+    }
+    @media (max-width: 800px) {
+      body {
+        padding: 15px !important;
+        padding-left: 20px;
+      }
+      .tabs, .info-grid, .work-entry, .button-group {
+        margin-left: 15px;
+        margin-right: 15px;
+      }
+      .pdf-section {
+        transform: scale(0.5);
+        transform-origin: top left;
+        width: 794px !important;
+        page-break-inside: avoid;
+      }
+      .pdf-container {
+        width: 397px;
+        margin: 0 auto;
+      }
+      .floating-buttons {
+        bottom: 15px;
+        right: 15px;
+      }
+      .floating-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+      }
+    }
+    @media (max-width: 400px) {
+      .info-item input, .info-item select, .entry-column input, .entry-column textarea {
+        font-size: 0.9rem;
+      }
+      .button-group button {
+        flex: 1 1 100%;
+      }
+      .pdf-container {
+        width: 347px;
+      }
+      .pdf-section {
+        transform: scale(0.45);
+      }
+      .floating-buttons {
+        bottom: 10px;
+        right: 10px;
+      }
+      .floating-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+      }
+    }
+    @media print {
+      .btn-print, .floating-buttons { display: none; }
+      .pdf-container { overflow-x: visible; }
+      .pdf-section {
+        background: white !important;
+        padding: 10px !important;
+        margin: 0 !important;
+        width: 794px !important;
+        min-height: 1123px !important;
+        box-shadow: none !important;
+        border: none !important;
+        transform: scale(1) !important;
+      }
+      .pdf-section:not(:first-child) {
+        page-break-before: always;
+      }
+      .pdf-section .signature {
+        flex-direction: row;
+        gap: 15px;
+        justify-content: space-between;
+      }
+      .pdf-section .signature-box {
+        width: 30%;
+        max-width: 200px;
+      }
+      .pdf-section .workdone-row {
+        flex-direction: row;
+        width: 859.9px;
+      }
+      .pdf-section .workdone-row h3 {
+        text-align: center;
+      }
+      .pdf-section .workdone-row div {
+        text-align: right;
+        right: 15px;
+      }
+      .pdf-section .info-section {
+        flex-direction: row;
+        width: 859.9px;
+      }
+      .pdf-section .info-section div {
+        text-align: center;
+      }
+      .pdf-section .info-section div:first-child {
+        text-align: left;
+        margin-left: 15px;
+      }
+      .pdf-section .info-section div:last-child {
+        text-align: right;
+        margin-right: 15px;
+      }
+      .pdf-section #pdf_date {
+        position: absolute;
+        right: 5px;
+        bottom: 10px;
+        font-size: 0.75rem;
+        font-weight: normal;
+        text-align: right;
+      }
+    }
+    .a15-page-wrapper { 
+      width: 210mm; 
+      min-height: 297mm; 
+      background: #fff; 
+      margin: 0 auto; 
+      padding: 14mm 12mm; 
+      box-sizing: border-box; 
+    }
+    .a15-toolbar {
+      display: flex;
+      gap: .5rem;
+      padding: .5rem;
+      position: float;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+      z-index: 1000;
+    }
+    .a15-btn {
+      border: 1px solid #000;
+      padding: .3rem .7rem;
+      font-size: 20px;
+      background: #1976d2;
+      color: #fff;
+      cursor: pointer;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .a15-btn:hover {
+      background: #1976d2;
+      color: #fff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+    .a15-btn:active {
+      background: #1976d2;
+      color: #fff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+    .a15-header { 
+      margin-bottom: 10px; 
+    }
+    .a15-header .row { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      margin: 4px 0; 
+    }
+    .a15-header .center {
+      flex: 1;
+      text-align: center;
+      font-weight: bold;
+      font-size: 20px;
+      margin-left: 7em;
+    }
+    .a15-header .right { 
+      text-align: right; 
+      margin-left: auto; 
+    }
+    .right.specific {
+      font-size: 12px;
+    }
+    .a15-header .left { 
+      text-align: left; 
+    }
+    .a15-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .a15-table th, .a15-table td { 
+      border: 1px solid #000; 
+      text-align: center; 
+      font-size: 11px; 
+    }
+    .a15-table th { 
+      background: #eee; 
+      padding: 4px; 
+    }
+    .a15-table td { 
+      height: 22px; 
+    }
+    @media print {
+      .a15-toolbar { display: none !important; }
+      .a15-page-wrapper { 
+        box-shadow: none; 
+        width: auto; 
+        min-height: auto; 
+        padding: 0; 
+        margin: 0; 
+      }
+    }
